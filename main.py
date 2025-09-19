@@ -39,6 +39,10 @@ class Cliente(BaseModel):
     Puntuacion_Gasto: int
     #añadir mas variables si es necesario
 
+@app.get("/")
+def read_root():
+    return {"message": "API de Segmentación de Clientes con K-Means"}
+
 @app.post("/predecir/")
 def predecir_cluster(cliente: Cliente):
     # Convertir los datos del cliente a un DataFrame
